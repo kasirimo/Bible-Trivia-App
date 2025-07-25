@@ -28,3 +28,7 @@
 .hidden {
     z-index: -1;
 }
+
+#number::before {
+    content: "+";
+}

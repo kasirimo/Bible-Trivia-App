@@ -1,36 +1,19 @@
-const boxes = document.querySelectorAll(".container > div");
-const btn = document.getElementById("btn");
+// Check Git branch second for slideshow code
 
-let slides = 1;
-show(slides);
+const num = document.getElementById("number");
 
-document.addEventListener("DOMContentLoaded", () => {
-    btn.addEventListener("click", plusSlides);
-}
-);
+window.addEventListener("load", () => {
+    let count = 0;
 
-function plusSlides() {
-    show(slides += 1);
-}
+    let myInter = setInterval(() => {
+        count++;
+        num.innerHTML = count;
 
-function show(n) {
-    let i;
+        if (count == 600) {
+            clearInterval(myInter);
+        }
 
-    if (n > boxes.length) {
-        slides = 1;
-    }
+    }, 1)
 
-    if (n < 1) {
-        slides = boxes.length;
-    }
-
-    for (i = 0; i < boxes.length; i++) {
-        boxes[i].style.display = "none";
-    }
-
-    boxes[slides-1].style.display = "block";
-}
-
-setInterval(() => {
-    plusSlides();
-}, 3000)
+    
+})
