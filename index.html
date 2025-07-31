@@ -21,13 +21,17 @@
                     <section id="questions">
                         <div class="questions">
 
-                            <article>
+                            <article style="position: relative;">
                                 <div class="intro">
-
+                                    <div class="intro-content">
+                                        <h2>Question</h2>
+                                        <h2 class="text-center"><span id="qnumber"></span> / <span style="color: var(--accentColor)">10</span></h2>
+                                    </div>
                                 </div>
 
                                 <div class="question">
-
+                                    <!-- This questions will be randomized by Javascipt and be displayed using js not written -->
+                                    <p class="question-self"></p>
                                 </div>
                             </article>
 
@@ -36,7 +40,28 @@
 
                     <section id="answers">
                         <div class="answers">
+                            <article>
+                                <div class="answer-box">
+                                    <p class="answer"></p>
+                                    <div class="answer-box"></div>
+                                </div>
 
+                                <div class="answer-box">
+                                    <p class="answer"></p>
+                                    <div class="answer-box"></div>
+                                </div>
+
+                                <div class="answer-box">
+                                    <p class="answer"></p>
+                                    <div class="answer-box"></div>
+                                </div>
+
+                                <div class="answer-box">
+                                    <p class="answer"></p>
+                                    <div class="answer-box"></div>
+                                </div>
+                            </article>
+                            <button id="submit" class="btn d-block mx-auto" style="background-color: var(--primaryColor);">Next Question</button>
                         </div>
                     </section>
                 </div>
