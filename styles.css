@@ -55,12 +55,18 @@ h1,h2,h3 {
 
 .quiz-container > section {
     position: relative;
+    border: 1px solid green;
 }
 
 /* ---- Question Intro ---- */
 
+.question-container {
+    position: relative;
+    width: fit-content;
+}
+
 .question {
-    position: absolute;
+    position: relative;
     width: 400px;
     height: 260px;
     background-color: var(--secondaryColor);
