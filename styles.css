@@ -48,14 +48,17 @@ h1,h2,h3 {
 
 .quiz {
     position: absolute !important;
-    top: 50%;
+    top: 40%;
     left: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%);
 }
 
-.quiz-container > section {
-    position: relative;
-    border: 1px solid green;
+#questions {
+    position: absolute;
+    top: -36%;
+    left: 50%;
+    transform: translatex(-50%);
+    z-index: 10;
 }
 
 /* ---- Question Intro ---- */
@@ -68,9 +71,13 @@ h1,h2,h3 {
 .question {
     position: relative;
     width: 400px;
-    height: 260px;
+    height: 200px;
     background-color: var(--secondaryColor);
     border-radius: 20px;
+}
+
+.question-self::after {
+    content: "?";
 }
 
 .intro {
@@ -93,9 +100,55 @@ h1,h2,h3 {
 
 /* ---- Answers ---- */
 
-.answers {
+#answers {
+    position: relative;
     width: 500px;
     height: 400px;
     background-color: var(--bgColor);
-    position: relative;
+    box-shadow: 0 4px 10px 2px var(--accentColor);
 }
+
+.answers {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+}
+
+.answers-box {
+    width: 100%;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    margin-block: 10px;
+    cursor: pointer;
+}
+
+.answer-result {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.answer-display {
+    display: none !important;
+}
+
+.correct {
+    color: var(--accentColor) !important;
+}
+
+.wrong {
+    color: var(--primaryColor) !important;
+}
+
+/* ---- Submit Button ---- */
+
+#submit {
+    color: var(--white) !important;
+}
+
+#submit:hover {
+    background-color: #e50914aa !important;
+    color: #f8f8f8bb;
+}
+
