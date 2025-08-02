@@ -68,7 +68,6 @@ for (let i = 0; i < answers.length; i++) {
             }
         }
 
-        isTrue.push(i);
 
     };
 
