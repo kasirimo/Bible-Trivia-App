@@ -46,47 +46,40 @@ displayFirst();
 
 */
 
+let isTrue = [];
 
-function getVal() {
-    
-    let isTrue = [];
+for (let i = 0; i < answers.length; i++) {
 
-    for (let i = 0; i < answers.length; i++) {
+    const handleClick = () => {
+        
 
-        const handleClick = () => {
-            
-    
-            if (questions[0].result[i]) {
-                alert("Your answer is correct");
-                answers[i].style.borderColor = "green";
-    
-            } else {
-                alert("Answer is incorrect");
-                answers[i].style.borderColor = "red";
-    
-                for (let j = 0; j < answers.length; j++) {
-                    if (questions[0].result[j]) {
-                        answers[j].style.borderColor = "green";
-                    }
+        if (questions[0].result[i]) {
+            alert("Your answer is correct");
+            answers[i].style.borderColor = "green";
+
+        } else {
+            alert("Answer is incorrect");
+            answers[i].style.borderColor = "red";
+
+            for (let j = 0; j < answers.length; j++) {
+                if (questions[0].result[j]) {
+                    answers[j].style.borderColor = "green";
                 }
             }
-    
-            isTrue.push(i);
-    
-        };
-    
-    
-        answers[i].addEventListener("click", handleClick);
-    
-    }
+        }
 
-    if (isTrue.length > 0) {
-        console.log(isTrue);
-        answers[i].removeEventListener("click", handleClick);
-    }
+        isTrue.push(i);
 
-    console.log(isTrue);
-    
+    };
+
+
+    answers[i].addEventListener("click", handleClick);
+
 }
 
-getVal();
+if (isTrue.length > 0) {
+    console.log(isTrue);
+    answers[i].removeEventListener("click", handleClick);
+}
+
+console.log(isTrue);
