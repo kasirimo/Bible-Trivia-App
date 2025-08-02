@@ -1,34 +1,92 @@
 // Check Git branch second for slideshow code
 
-console.log("Hellow World");
+/*
+ =====        =====
+      Quiz App
+ =====        =====
+*/
 
-let num = 10;
+// HTML Elements
 
-function add() {
-    num *= 3;
+const question = document.querySelector(".question-self"); // Display of the question
+const answers = document.querySelectorAll(".answers-box"); // This is the container for the answers
+const choices = document.querySelectorAll(".choices"); // Display for the answers
+const correct = document.querySelectorAll(".correct"); // This is the correct button
+const wrong = document.querySelectorAll(".wrong"); // This is the wrong button
 
-    return num;
+
+// Questions
+
+const questions = [
+    {
+        question: "Who built the ark?",
+        answers: ["Moses","Noah","Abraham","David"],
+        result: [false,true,false,false]
+    },
+    {
+        question: "How many days and night did it rain during the flood?",
+        answers: ["20","30","40","50"],
+        result: [false,false,true,false]
+    }
+]
+
+function displayFirst() {
+    question.innerHTML = questions[0].question;
+
+    for (let i = 0; i < answers.length; i++) {
+        answers[i].innerHTML = questions[0].answers[i];
+    }
 }
-
-add();
-
-console.log(num);
-
+displayFirst();
 
 /*
+==== This Code here marks the answer of the user and gives feedback if right or wrong
 
-=========== This is for getting an html elements width
+- We are going to need a function to wrap this code inside where it is called after the user presses on of the answers
 
-
-const container = document.querySelector(".container");
-const myImg = document.querySelector(".img2");
-
-container.addEventListener("mouseenter", () => {
-    const imgWidth = getComputedStyle(myImg).width;
-    if (imgWidth === "100%") {
-        myImg.style.opacity = "100%";
-    } else {
-        myImg.style.opacity = "50%";
-    }
-});
 */
+
+
+function getVal() {
+    
+    let isTrue = [];
+
+    for (let i = 0; i < answers.length; i++) {
+
+        const handleClick = () => {
+            
+    
+            if (questions[0].result[i]) {
+                alert("Your answer is correct");
+                answers[i].style.borderColor = "green";
+    
+            } else {
+                alert("Answer is incorrect");
+                answers[i].style.borderColor = "red";
+    
+                for (let j = 0; j < answers.length; j++) {
+                    if (questions[0].result[j]) {
+                        answers[j].style.borderColor = "green";
+                    }
+                }
+            }
+    
+            isTrue.push(i);
+    
+        };
+    
+    
+        answers[i].addEventListener("click", handleClick);
+    
+    }
+
+    if (isTrue.length > 0) {
+        console.log(isTrue);
+        answers[i].removeEventListener("click", handleClick);
+    }
+
+    console.log(isTrue);
+    
+}
+
+getVal();
