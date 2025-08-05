@@ -46,6 +46,8 @@ displayFirst();
 
 */
 
+let isTrue = 0;
+
 for (let i = 0; i < answers.length; i++) {
     answers[i].addEventListener("click", handleClick);
 }
@@ -65,6 +67,11 @@ function handleClick() {
                     answers[j].style.borderColor = "green";
                 }
             }
-        }        
-    }
+        }
+
+        add();
+    };
+
+
+    answers[i].addEventListener("click", handleClick);
 }
