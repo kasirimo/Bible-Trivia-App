@@ -1,11 +1,7 @@
-isTrue = 0;
+let isTrue = 0;
 
-for (let i = 0; i < 3; i++) {
-    const handleClick = () => {
-        isTrue++;
-    }
-
-    handleClick();
+if (true) {
+    isTrue++;
 }
 
 console.log(isTrue);

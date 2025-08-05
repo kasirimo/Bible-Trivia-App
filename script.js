@@ -46,7 +46,7 @@ displayFirst();
 
 */
 
-let isTrue = [];
+let isTrue = 0;
 
 for (let i = 0; i < answers.length; i++) {
 
@@ -56,6 +56,7 @@ for (let i = 0; i < answers.length; i++) {
         if (questions[0].result[i]) {
             alert("Your answer is correct");
             answers[i].style.borderColor = "green";
+            isTrue++;
 
         } else {
             alert("Answer is incorrect");
@@ -68,17 +69,9 @@ for (let i = 0; i < answers.length; i++) {
             }
         }
 
-
+        add();
     };
 
 
     answers[i].addEventListener("click", handleClick);
-
 }
-
-if (isTrue.length > 0) {
-    console.log(isTrue);
-    answers[i].removeEventListener("click", handleClick);
-}
-
-console.log(isTrue);
